@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP Compass — Solana LP Position Planner</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>🧭 LP Compass</h1>
+    <p class="tagline">Plan a Solana liquidity position on paper: estimated fees vs impermanent loss, pool by pool, with every assumption shown.</p>
+  </div>
+  <span id="modeBadge" class="badge">…</span>
+</header>
+
+<div id="demoBanner" class="banner" hidden>
+  Demo mode — invented example pools. Set <code>COINGECKO_API_KEY</code> in <code>.env</code> for live CoinGecko data.
+</div>
+
+<section class="panel controls">
+  <label>Pair or token
+    <input id="query" value="SOL/USDC" placeholder="SOL/USDC, BONK/SOL, or a mint address">
+  </label>
+  <label>Hypothetical capital (USD)
+    <input id="capital" type="number" value="1000" min="10" step="50">
+  </label>
+  <label>Horizon (days)
+    <input id="days" type="number" value="30" min="1" max="365">
+  </label>
+  <label>Assumed fee tier
+    <select id="fee">
+      <option value="0.05">0.05%</option>
+      <option value="0.25" selected>0.25%</option>
+      <option value="0.3">0.30%</option>
+      <option value="1">1.00%</option>
+    </select>
+  </label>
+  <label>Price-move scenario <span id="priceChangeLabel">+25%</span>
+    <input id="priceChange" type="range" min="-50" max="100" step="5" value="25">
+  </label>
+  <button id="planBtn">Plan position</button>
+  <div class="presets">
+    <button data-preset="SOL/USDC">SOL/USDC</button>
+    <button data-preset="BONK/SOL">BONK/SOL</button>
+    <button data-preset="JUP/SOL">JUP/SOL</button>
+    <button data-preset="WIF/SOL">WIF/SOL</button>
+  </div>
+</section>
+
+<p id="status" class="status"></p>
+<section id="summary" class="cards"></section>
+
+<section class="panel">
+  <h2>Pool comparison <span class="hint">(ranked by fee APR, liquidity and risk — project's own scoring)</span></h2>
+  <div class="tableWrap">
+  <table id="poolTable">
+    <thead><tr>
+      <th>#</th><th>Pool</th><th>DEX</th><th>Liquidity</th><th>Vol 24h</th>
+      <th>Fee tier</th><th>Est. fees</th><th>Fee APR</th><th>IL</th>
+      <th>Net est.</th><th>Risk</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+</section>
+
+<section class="grid">
+  <article class="panel" id="detailPanel">
+    <h2>Selected pool breakdown</h2>
+    <div id="detail">Run a plan, then click a pool row.</div>
+  </article>
+  <article class="panel">
+    <h2>Sensitivity — net estimate (USD)</h2>
+    <p class="hint" id="sensTitle">For the top-ranked pool, across price moves and horizons.</p>
+    <div class="tableWrap"><table id="sensTable"></table></div>
+  </article>
+</section>
+
+<section class="panel">
+  <h2>Assumptions &amp; guardrails</h2>
+  <ul id="assumptions"></ul>
+  <p class="hint" id="sources"></p>
+</section>
+
+<footer>
+  Pool data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a> Analyst onchain API ·
+  Solana pools via Raydium, Orca, Meteora and others ·
+  Paper planning only — estimates, not financial advice. No trading, no signing.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

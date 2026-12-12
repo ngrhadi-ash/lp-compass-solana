@@ -1,0 +1,12 @@
+{
+  "name": "lp-compass",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LP Compass — Solana LP position planner with CoinGecko onchain data. Paper planning only.",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check src/planner.mjs && node --check src/coingecko.mjs && node --check src/demo-data.mjs && node --check public/app.js"
+  }
+}
